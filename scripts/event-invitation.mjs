@@ -31,10 +31,8 @@ export function renderEventInvitation(now = new Date()) {
         <p class="invitation-location"><strong>Auditorio YPF</strong><span>Puerto Madero, Buenos Aires</span></p>
       </div>
       <div class="event-invitation-action">
-        <span class="invitation-capacity">Cupos limitados</span>
         <strong class="invitation-sold-out">SOLD OUT</strong>
-        <a class="invitation-register" href="${eventInvitation.registrationUrl}" aria-describedby="invitation-registration-note">Inscribirme <span aria-hidden="true">↗</span></a>
-        <small id="invitation-registration-note">Inscripción sujeta a confirmación<br class="invitation-desktop-break"> por disponibilidad.</small>
+        <button class="invitation-register" type="button" disabled><span>Inscribirme</span></button>
       </div>
     </div>
     <p class="invitation-audience"><strong>Este encuentro es para vos</strong> si estás pensando en aplicar, estás aplicando o cursás un máster en el exterior, o si ya sos alumni.</p>
@@ -44,5 +42,5 @@ export function renderEventInvitation(now = new Date()) {
 
 // Ocupa el lugar del enlace de la edición anterior, sin sumar otra acción al hero.
 export function renderEventInvitationLink() {
-  return '<a class="text-link home-invitation-link" href="#encuentro-masters-ypf" data-event-link><span>Próximo encuentro · Masters + YPF</span><small>17 de diciembre · <strong>Cupos limitados</strong> · <strong>SOLD OUT</strong> · Inscribite <span aria-hidden="true">↓</span></small></a>';
+  return '<a class="text-link home-invitation-link" href="#encuentro-masters-ypf" data-event-link><span>Próximo encuentro · Masters + YPF</span><small>17 de diciembre · <strong>SOLD OUT</strong> <span aria-hidden="true">↓</span></small></a>';
 }

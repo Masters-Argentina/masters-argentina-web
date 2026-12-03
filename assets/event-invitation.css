@@ -34,13 +34,10 @@
 .invitation-location strong,.invitation-location>span { display:block; }
 .invitation-location>span { color:#161e34; }
 .event-invitation-action { display:flex; flex-direction:column; align-items:stretch; gap:12px; text-align:center; }
-.invitation-capacity { align-self:center; display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:700; line-height:1.4; color:#161e34; background:#ffd104; border:1px solid #ffd104; padding:7px 12px; border-radius:20px; }
-.invitation-capacity:before { content:''; width:6px; height:6px; border-radius:50%; background:#ffd104; }
-.invitation-register { display:inline-flex; justify-content:center; align-items:center; gap:24px; min-height:54px; background:#ffd104; color:#161e34; padding:13px 18px; font-size:16px; line-height:1.5; font-weight:700; border:1px solid #ffd104; border-radius:7px; box-shadow:0 3px 0 #ffd104; text-decoration:none; }
-.invitation-register:hover { background:#ffd104; border-color:#161e34; text-decoration:underline; }
-.invitation-register:active { background:#ffd104; box-shadow:0 1px 0 #ffd104; }
-.invitation-register:focus-visible { outline:3px solid #73aadd; outline-offset:4px; }
-.event-invitation-action small { color:#161e34; font-size:12px; line-height:1.5; }
+.invitation-register { position:relative; overflow:hidden; display:inline-flex; justify-content:center; align-items:center; min-height:54px; background:#f1f1f1; color:#161e34; padding:13px 18px; font-size:16px; line-height:1.5; font-weight:700; border:1px solid #161e34; border-radius:7px; cursor:not-allowed; }
+.invitation-register::before,.invitation-register::after { content:''; position:absolute; width:110%; height:3px; background:#a11919; transform:rotate(16deg); }
+.invitation-register::after { transform:rotate(-16deg); }
+.invitation-register>span { position:relative; z-index:1; padding:0 4px; background:#f1f1f1; text-decoration:line-through; }
 .invitation-audience { margin:18px 0 0; padding-top:13px; border-top:1px solid #73aadd; font-size:13px; line-height:1.55; color:#161e34; }
 .invitation-audience strong { color:#161e34; }
 @media(max-width:1100px) {
@@ -79,9 +76,6 @@
  .invitation-timezone { font-size:11px; }
  .invitation-location { font-size:13px; }
  .invitation-register { padding:12px; gap:10px; font-size:15px; }
- .invitation-capacity { font-size:12px; padding:5px 7px; }
- .event-invitation-action small { font-size:12px; }
- .invitation-desktop-break { display:none; }
  .invitation-audience { font-size:12px; margin-top:16px; }
 }
 @media(max-width:350px) {
@@ -93,4 +87,4 @@
  .event-invitation .event-invitation-copy h2 { font-size:25px; }
 }
 
-.invitation-sold-out { color:#161e34; font-size:14px; line-height:1.4; letter-spacing:.04em; }
+.invitation-sold-out { color:#a11919; font-size:20px; line-height:1.25; letter-spacing:.05em; }

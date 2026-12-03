@@ -73,7 +73,7 @@ function initManualCarousels() {
     viewport.addEventListener('pointerup', endDrag);
     viewport.addEventListener('pointercancel', endDrag);
     viewport.addEventListener('lostpointercapture', endDrag);
-    const duration = viewport.closest('.e26-speakers') ? 150 : viewport.closest('.conference-universities') ? 115 : track.classList.contains('conference-circle-track-sponsors') ? 28 : track.classList.contains('home-logo-track') ? 34 : 48;
+    const duration = viewport.closest('.e26-speakers') ? 150 : viewport.closest('.conference-universities') ? 115 : track.classList.contains('conference-circle-track-sponsors') ? 28 : track.classList.contains('home-logo-track') ? 34 * Math.max(1, (track.firstElementChild?.children.length || 3) / 3) : 48;
     rails.push({viewport, track, area, duration, position:0});
   });
   let frame = 0;

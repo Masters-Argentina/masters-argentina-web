@@ -3,6 +3,10 @@
 .carousel-shell .home-logo-window,.carousel-shell .conference-circle-window{overflow-x:auto;overflow-y:hidden;mask-image:none;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
 .carousel-shell .home-logo-track,.carousel-shell .conference-circle-track{animation:none!important;transform:none!important}
 .carousel-shell img{user-select:none;-webkit-user-drag:none}
+.home-logo-track li.logo-padded{overflow:hidden}
+.home-logo-track li.logo-padded img{transform:scale(2)}
+.home-logo-track li.logo-clo{position:relative}
+.home-logo-track li.logo-clo span{position:absolute;bottom:24px;color:#161e34;background:#fff;font-size:8px;font-weight:600;letter-spacing:.01em;line-height:1}
 .carousel-shell .is-dragging{cursor:grabbing;user-select:none}
 .carousel-controls{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
 .carousel-arrow{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #73aadd;border-radius:50%;background:transparent;color:inherit;font:24px/1 Montserrat,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}

@@ -34,10 +34,9 @@
 .invitation-location strong,.invitation-location>span { display:block; }
 .invitation-location>span { color:#161e34; }
 .event-invitation-action { display:flex; flex-direction:column; align-items:stretch; gap:12px; text-align:center; }
-.invitation-register { position:relative; overflow:hidden; display:inline-flex; justify-content:center; align-items:center; min-height:54px; background:#f1f1f1; color:#161e34; padding:13px 18px; font-size:16px; line-height:1.5; font-weight:700; border:1px solid #161e34; border-radius:7px; cursor:not-allowed; }
-.invitation-register::before,.invitation-register::after { content:''; position:absolute; width:110%; height:3px; background:#a11919; transform:rotate(16deg); }
-.invitation-register::after { transform:rotate(-16deg); }
-.invitation-register>span { position:relative; z-index:1; padding:0 4px; background:#f1f1f1; text-decoration:line-through; }
+.invitation-register { display:inline-flex; justify-content:center; align-items:center; gap:10px; min-height:52px; background:#f5f6f8; color:#505a6a; padding:12px 16px; font-size:15px; line-height:1.4; font-weight:600; border:1px solid #d6dce4; border-radius:8px; cursor:not-allowed; }
+.invitation-register::before { content:''; flex:0 0 20px; width:20px; height:20px; border:1.5px solid #a11919; border-radius:50%; background:linear-gradient(45deg,transparent 44%,#a11919 44%,#a11919 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,#a11919 44%,#a11919 56%,transparent 56%); background-size:9px 9px; background-repeat:no-repeat; background-position:center; }
+.invitation-register>span { text-decoration:line-through; text-decoration-color:#a11919; text-decoration-thickness:1px; }
 .invitation-audience { margin:18px 0 0; padding-top:13px; border-top:1px solid #73aadd; font-size:13px; line-height:1.55; color:#161e34; }
 .invitation-audience strong { color:#161e34; }
 @media(max-width:1100px) {
@@ -87,4 +86,5 @@
  .event-invitation .event-invitation-copy h2 { font-size:25px; }
 }
 
-.invitation-sold-out { color:#a11919; font-size:20px; line-height:1.25; letter-spacing:.05em; }
+.invitation-sold-out { align-self:center; display:inline-flex; align-items:center; gap:8px; padding:7px 12px; background:#fff2f1; border:1px solid #efceca; border-radius:999px; color:#a11919; font-size:12px; line-height:1.25; letter-spacing:.1em; }
+.invitation-sold-out::before { content:''; width:7px; height:7px; border-radius:50%; background:#a11919; }

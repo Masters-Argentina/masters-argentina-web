@@ -712,6 +712,33 @@
 .home-contact-email .home-contact-email-address{grid-column:2;grid-row:2}
 .home-contact-email:hover .home-mail-icon{border-color:var(--turquoise);background:#e6f2f2}
 
+
+.conference-venues{list-style:none;margin:0;padding:18px 0;display:grid;grid-template-columns:1fr 1fr;color:var(--ink);width:100%;max-width:520px}
+.conference-venues li{display:grid;justify-items:center;align-items:center;gap:12px;padding:0 20px;min-width:0}
+.conference-venues li+li{border-left:1px solid #c9d9e8}
+.conference-venues time{font-size:16px;font-weight:600;line-height:1.35}
+.conference-venues img{display:block;max-width:100%;height:auto}
+.home-event .conference-venues{background:#fff;border-radius:4px;margin-bottom:27px}
+.conference-2027 .conference-info{grid-template-columns:auto minmax(0,520px) auto;justify-content:space-between}
+@media(max-width:1100px) and (min-width:761px){
+  .conference-2027 .conference-info{grid-template-columns:1fr auto}
+  .conference-info .conference-venues{grid-column:1;grid-row:2;padding:0}
+  .conference-info .conference-tickets{grid-column:2;grid-row:1/3}
+}
+@media(max-width:760px){
+  .conference-2027 .conference-info{grid-template-columns:minmax(0,1fr);gap:20px}
+  .conference-info .conference-venues{padding:0}
+  .home-event h2{font-size:clamp(40px,12vw,53px)}
+  .conference-cover h1{font-size:min(58px,13.5vw)}
+}
+@media(max-width:530px),(min-width:851px) and (max-width:1050px){
+  .conference-venues{grid-template-columns:1fr;padding:0 16px;max-width:400px}
+  .conference-venues li{grid-template-columns:5rem minmax(0,1fr);padding:15px 0;justify-items:end;gap:15px}
+  .conference-venues time{justify-self:start;font-size:15px;white-space:nowrap}
+  .conference-venues li+li{border-left:0;border-top:1px solid #c9d9e8}
+  .conference-venues time span{display:block;font-size:13px;font-weight:500}
+}
+
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .history-years a:hover{text-decoration:none}
 .contact-faq h1{font-size:clamp(40px,5vw,64px)}

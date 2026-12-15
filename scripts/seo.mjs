@@ -26,7 +26,7 @@ export const PAGE_COPY = {
   },
   '/conferencia/': {
     title: 'Conferencia Masters Argentina 2027 · Washington DC',
-    description: 'La próxima conferencia de Masters Argentina, con sede prevista en Washington DC. Fecha, speakers y entradas, a medida que se confirmen.',
+    description: 'Masters Argentina 2027 en Washington DC. El 9 de abril en Georgetown University y el 10 de abril en Johns Hopkins University.',
     h1: 'Conferencia Masters Argentina 2027',
     image: CONFERENCE_IMAGE
   },

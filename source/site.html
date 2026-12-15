@@ -713,6 +713,32 @@
 .home-mail-label>span{font-size:18px;font-weight:400}
 .home-contact-email .home-contact-email-address{grid-column:2;grid-row:2}
 .home-contact-email:hover .home-mail-icon{border-color:var(--turquoise);background:#e6f2f2}
+</style><style id="conference-2027-venues">
+.conference-venues{list-style:none;margin:0;padding:18px 0;display:grid;grid-template-columns:1fr 1fr;color:var(--ink);width:100%;max-width:520px}
+.conference-venues li{display:grid;justify-items:center;align-items:center;gap:12px;padding:0 20px;min-width:0}
+.conference-venues li+li{border-left:1px solid #c9d9e8}
+.conference-venues time{font-size:16px;font-weight:600;line-height:1.35}
+.conference-venues img{display:block;max-width:100%;height:auto}
+.home-event .conference-venues{background:#fff;border-radius:4px;margin-bottom:27px}
+.conference-2027 .conference-info{grid-template-columns:auto minmax(0,520px) auto;justify-content:space-between}
+@media(max-width:1100px) and (min-width:761px){
+  .conference-2027 .conference-info{grid-template-columns:1fr auto}
+  .conference-info .conference-venues{grid-column:1;grid-row:2;padding:0}
+  .conference-info .conference-tickets{grid-column:2;grid-row:1/3}
+}
+@media(max-width:760px){
+  .conference-2027 .conference-info{grid-template-columns:minmax(0,1fr);gap:20px}
+  .conference-info .conference-venues{padding:0}
+  .home-event h2{font-size:clamp(40px,12vw,53px)}
+  .conference-cover h1{font-size:min(58px,13.5vw)}
+}
+@media(max-width:530px),(min-width:851px) and (max-width:1050px){
+  .conference-venues{grid-template-columns:1fr;padding:0 16px;max-width:400px}
+  .conference-venues li{grid-template-columns:5rem minmax(0,1fr);padding:15px 0;justify-items:end;gap:15px}
+  .conference-venues time{justify-self:start;font-size:15px;white-space:nowrap}
+  .conference-venues li+li{border-left:0;border-top:1px solid #c9d9e8}
+  .conference-venues time span{display:block;font-size:13px;font-weight:500}
+}
 </style>
 <link rel="stylesheet" href="carousels.css">
 </head>
@@ -751,7 +777,7 @@ const CONFERENCIA = Object.freeze({
   fechaConfirmada: true,
   entradasDisponibles: false,
   urlEntradas: '',
-  fecha: 'Abril 2027',
+  fecha: '9 y 10 de abril de 2027',
   sede: 'Washington DC'
 });
 const SOURCES = {
@@ -802,9 +828,13 @@ const HOME_LEADS = [
  {name:'Lead 2',photo:'',linkedin:''},
  {name:'Lead 3',photo:'',linkedin:''}
 ];
+const conferenceVenues = () => `<ul class="conference-venues" aria-label="Fechas y sedes de la conferencia 2027">
+  <li><time datetime="2027-04-09"><span>Viernes</span> 9 de abril</time><img src="assets/universities/georgetown.svg" width="200" height="42" alt="Georgetown University"></li>
+  <li><time datetime="2027-04-10"><span>Sábado</span> 10 de abril</time><img src="assets/universities/johns-hopkins.svg" width="210" height="42" alt="Johns Hopkins University"></li>
+</ul>`;
 const home = () => `<div class="home-2027">
 <section class="home-cover" aria-labelledby="home-title"><img class="home-cover-bg" src="assets/home-conferencia.jpg" alt="" fetchpriority="high"><div class="home-cover-inner"><span class="eyebrow">Sobre la comunidad de Masters Argentina</span><h1 id="home-title"><img src="assets/brand/masters-palette.png" alt="Masters Argentina" width="359" height="134"></h1><div class="home-intro"><p>Conectamos a estudiantes argentinos de posgrado en el exterior con referentes de distintos sectores. Nos reunimos para conocer otras experiencias, debatir ideas y pensar el futuro del país.</p><div class="home-intro-actions"><a class="button" href="https://old.mastersargentina.org/contacto-cn-newsletter.html" target="_blank" rel="noopener noreferrer">Recibir novedades de Masters</a><a class="text-link" href="#ediciones/2026">Conocé la conferencia 2026 →</a><a class="text-link" href="#quienes-somos">Sobre Nosotros</a><a class="text-link" href="#contacto">Contacto</a></div></div><small class="home-photo-credit">Foto de archivo · Masters 2025</small></div></section>
-<section class="home-event" aria-labelledby="home-event-title"><div class="home-event-content"><div class="home-event-copy"><span class="eyebrow">El próximo encuentro</span><h2 id="home-event-title">Conferencia <span>2027.</span></h2><p class="home-event-place">Washington DC</p><div class="home-event-date"><span>Fecha</span><strong>Abril 2027</strong></div><div class="home-event-actions"><div><button class="button home-buy" type="button" disabled aria-describedby="home-ticket-status">COMPRAR ENTRADAS</button><small id="home-ticket-status">Próximamente disponibles</small></div><a class="button home-outline" href="#conferencia">Más información</a></div></div><figure class="home-location"><img src="assets/brand/washington-palette.svg" alt="Mapa de Estados Unidos con rutas hacia Washington DC" width="600" height="390" loading="lazy"></figure></div></section>
+<section class="home-event" aria-labelledby="home-event-title"><div class="home-event-content"><div class="home-event-copy"><span class="eyebrow">El próximo encuentro</span><h2 id="home-event-title">Conferencia <span>2027.</span></h2><p class="home-event-place">${esc(CONFERENCIA.sede)}</p>${conferenceVenues()}<div class="home-event-actions"><div><button class="button home-buy" type="button" disabled aria-describedby="home-ticket-status">COMPRAR ENTRADAS</button><small id="home-ticket-status">Próximamente disponibles</small></div><a class="button home-outline" href="#conferencia">Más información</a></div></div><figure class="home-location"><img src="assets/brand/washington-palette.svg" alt="Mapa de Estados Unidos con rutas hacia Washington DC" width="600" height="390" loading="lazy"></figure></div></section>
 <section class="section home-about home-recap" aria-labelledby="home-recap-title"><span class="eyebrow">El último encuentro · Miami</span><div class="home-recap-heading"><h2 id="home-recap-title"><span class="home-recap-title-intro">Así se vivió</span> <span class="home-recap-title-edition">Miami 2026.</span></h2><a class="button home-recap-button" href="#ediciones/2026">Explorá Miami 2026 <span aria-hidden="true">→</span></a></div><div class="home-stats"><div><strong>11</strong><span>ediciones hasta 2026</span></div><div><strong>270</strong><span>asistentes en 2026</span></div><div><strong>23</strong><span>líderes invitados en 2026</span></div></div><p class="home-data-note">Las cifras corresponden al ${external(SOURCES['2026'],'archivo oficial de 2026','')}.</p><figure class="home-about-photo"><img src="assets/2026-galeria-comunidad.jpg" alt="La comunidad de Masters Argentina reunida con la bandera argentina frente al Wolfe University Center de FIU, Miami 2026" width="800" height="533" loading="lazy"><figcaption>La comunidad reunida en Miami 2026 · Florida International University</figcaption></figure><div class="home-recap-actions"><a class="text-link" href="#ediciones/2026">Ver la edición 2026 →</a></div></section>
 <section class="home-partners"><div class="section"><div class="home-partners-heading"><div><span class="eyebrow">Una red que hace posible el encuentro</span><h2>Empresas, universidades<br>y organizaciones.</h2></div><button class="home-motion-toggle" type="button" aria-pressed="false">Pausar carruseles</button></div>${logoRail('Empresas que auspiciaron','empresas','Auspiciantes de la edición 2026')}${logoRail('Universidades de la comunidad','universidades','Presentes en la comunidad y en los equipos de Masters')}${logoRail('Otros apoyos históricos','apoyos','Organizaciones que acompañaron ediciones anteriores')}<p class="home-data-note">Auspicios y vínculos de ediciones anteriores; no implican apoyo a la conferencia 2027.</p></div></section>
 
@@ -882,7 +912,7 @@ const CONFERENCE_2027_SPEAKERS = []; // {name, role, photo}
 const CONFERENCE_2027_SPONSORS = []; // {name, logo, url}
 const conference = () => `<div class="conference-2027">
 <section class="conference-cover" aria-labelledby="conference-title"><img class="conference-cover-photo" src="assets/about-grupo-linkedin.jpg" alt="Participantes de Masters Argentina en Columbia University, edición 2025" fetchpriority="high"><div class="section conference-cover-inner"><a class="conference-breadcrumb" href="#inicio">Inicio / Conferencia 2027</a><div class="conference-cover-grid"><div><span class="eyebrow">El próximo encuentro de Masters Argentina</span><h1 id="conference-title">Conferencia Masters Argentina<br><span>2027.</span></h1></div><figure class="conference-route-map"><img src="assets/brand/washington-palette.svg" alt="Mapa con rutas desde distintas ciudades de Estados Unidos hacia Washington DC, señalado con el logo de Masters Argentina" width="600" height="390"><figcaption>Rutas ilustrativas hacia Washington DC</figcaption></figure></div><p class="conference-cover-credit">Foto de archivo · Masters 2025, Nueva York</p></div></section>
-<section class="conference-info-band" aria-label="Lugar, fecha y entradas"><div class="section conference-info"><div><span class="eyebrow">Lugar</span><h2>Washington DC</h2></div><div><span class="eyebrow">Fecha</span><strong>${hasConfirmedDate()?esc(CONFERENCIA.fecha):'A definir'}</strong></div><div class="conference-tickets">${canBuy()?external(CONFERENCIA.urlEntradas,'Comprar entradas','button'): '<button class="button" type="button" disabled aria-describedby="conference-ticket-status">Comprar entradas</button><small id="conference-ticket-status">Próximamente disponibles</small>'}</div></div></section>
+<section class="conference-info-band" aria-label="Sedes, fechas y entradas"><div class="section conference-info"><div><span class="eyebrow">Lugar</span><h2>${esc(CONFERENCIA.sede)}</h2></div>${conferenceVenues()}<div class="conference-tickets">${canBuy()?external(CONFERENCIA.urlEntradas,'Comprar entradas','button'): '<button class="button" type="button" disabled aria-describedby="conference-ticket-status">Comprar entradas</button><small id="conference-ticket-status">Próximamente disponibles</small>'}</div></div></section>
 
 
 <section class="section conference-sponsors"><div class="conference-sponsor-invite"><div><h3>Sumá a tu organización.</h3><p>Conversá con el equipo sobre cómo acompañar esta edición.</p></div>${mail('Quiero ser sponsor de Masters Argentina 2027','Quiero ser sponsor','button')}</div></section>
@@ -891,7 +921,7 @@ ${conferenceUniversities()}
 
 <section class="conference-archive-band"><div class="section conference-archive"><div><span class="eyebrow">Ediciones anteriores</span><h2>Así fue<br>el último encuentro.</h2><p>Miami 2026 reunió a estudiantes argentinos de posgrado y referentes de los sectores público y privado.</p><div class="conference-archive-stats"><div><strong>270</strong><span>asistentes</span></div><div><strong>23</strong><span>líderes invitados</span></div></div><a class="button" href="#ediciones/2026">Recorré la edición 2026</a><a class="text-link" href="#ediciones">Ver ediciones anteriores ↗</a></div><div class="conference-archive-mark"><img src="assets/venue-fiu.png" alt="Florida International University" width="260" height="150" loading="lazy"><span>Miami · 10 y 11 de abril de 2026</span><p>Florida International University</p><a href="${SOURCES['2026']}" target="_blank" rel="noopener noreferrer">Ver el sitio de la edición ↗</a></div>${archiveCarousels()}</div></section>
 
-<section class="conference-faq-band"><div class="section conference-faq"><div><span class="eyebrow">Preguntas frecuentes</span><h2>Antes de venir.</h2><p>Lo que necesitás saber sobre la conferencia 2027.</p></div><div>${faq('¿Cuándo y dónde se hace?','La conferencia será en Washington DC, en abril de 2027. El lugar del encuentro se anunciará acá.')}${faq('¿Cuándo puedo comprar entradas?',ticketAnswer())}${faq('¿Quiénes pueden participar?','La conferencia reúne a estudiantes argentinos de posgrado en el exterior. Las condiciones de participación de 2027, incluida la participación de graduados, se publicarán junto con la inscripción.')}${faq('¿Qué incluye la entrada?','Las modalidades, los precios y las actividades incluidas se informarán cuando abra la venta.')}${faq('¿Dónde veo los speakers y la agenda?','Los speakers se incorporarán a esta página a medida que se confirmen. El programa con horarios se publicará cuando esté definido.')}${faq('¿Cómo consulto por accesibilidad?','Escribinos a <a href="mailto:info@mastersargentina.org?subject=Accesibilidad%20Conferencia%202027">info@mastersargentina.org</a> para conversar sobre necesidades de accesibilidad antes de planificar tu visita.')}<div class="conference-faq-contact">${mail('Consulta sobre la conferencia Masters Argentina 2027','¿Te quedó una pregunta? Escribinos','text-link')}</div></div></div></section>
+<section class="conference-faq-band"><div class="section conference-faq"><div><span class="eyebrow">Preguntas frecuentes</span><h2>Antes de venir.</h2><p>Lo que necesitás saber sobre la conferencia 2027.</p></div><div>${faq('¿Cuándo y dónde se hace?','Nos encontramos en Washington DC. El viernes 9 de abril de 2027 estaremos en Georgetown University y el sábado 10 de abril en Johns Hopkins University.')}${faq('¿Cuándo puedo comprar entradas?',ticketAnswer())}${faq('¿Quiénes pueden participar?','La conferencia reúne a estudiantes argentinos de posgrado en el exterior. Las condiciones de participación de 2027, incluida la participación de graduados, se publicarán junto con la inscripción.')}${faq('¿Qué incluye la entrada?','Las modalidades, los precios y las actividades incluidas se informarán cuando abra la venta.')}${faq('¿Dónde veo los speakers y la agenda?','Los speakers se incorporarán a esta página a medida que se confirmen. El programa con horarios se publicará cuando esté definido.')}${faq('¿Cómo consulto por accesibilidad?','Escribinos a <a href="mailto:info@mastersargentina.org?subject=Accesibilidad%20Conferencia%202027">info@mastersargentina.org</a> para conversar sobre necesidades de accesibilidad antes de planificar tu visita.')}<div class="conference-faq-contact">${mail('Consulta sobre la conferencia Masters Argentina 2027','¿Te quedó una pregunta? Escribinos','text-link')}</div></div></div></section>
 </div>`;
 const NEWSLETTER_URL = 'https://old.mastersargentina.org/contacto-cn-newsletter.html';
 const contactEmail = (address, subject, label, cls='button') => `<a class="${cls}" href="mailto:${address}?subject=${encodeURIComponent(subject)}">${label}</a>`;
